@@ -1,0 +1,64 @@
+[
+  {
+    "label": "standard",
+    "text": "Please contact Priya Menon at priya.menon@example.com or +1-202-555-0107.",
+    "redacted": "Please contact [GIVENNAME] [SURNAME] at priya.menon@example.com or [TELEPHONENUM].",
+    "response": {
+      "entities": [
+        {
+          "text": "Priya",
+          "type": "GIVENNAME"
+        },
+        {
+          "text": "Menon",
+          "type": "SURNAME"
+        },
+        {
+          "text": "+1-202-555-0107",
+          "type": "TELEPHONENUM"
+        }
+      ]
+    }
+  },
+  {
+    "label": "edge",
+    "text": "Case R-7021: Please route the note for Dr. Nila Shah to nila.shah@example.com before 19 July 2026.\nDr. Nila Shah called from +1-202-555-0146. Their mailing address is 82 River Lane, New York, 10013.\nRiver Lane is also the product name. Keep the internal case reference R-7021 visible.",
+    "redacted": "Case R-7021: Please route the note for Dr. [GIVENNAME] [SURNAME] to [EMAIL] before 19 July 2026.\nDr. Nila Shah called from [TELEPHONENUM]. Their mailing address is [BUILDINGNUM] [STREET], [CITY], [ZIPCODE].\nRiver Lane is also the product name. Keep the internal case reference R-7021 visible.",
+    "response": {
+      "entities": [
+        {
+          "text": "Nila",
+          "type": "GIVENNAME"
+        },
+        {
+          "text": "Shah",
+          "type": "SURNAME"
+        },
+        {
+          "text": "nila.shah@example.com",
+          "type": "EMAIL"
+        },
+        {
+          "text": "+1-202-555-0146",
+          "type": "TELEPHONENUM"
+        },
+        {
+          "text": "82",
+          "type": "BUILDINGNUM"
+        },
+        {
+          "text": "River Lane",
+          "type": "STREET"
+        },
+        {
+          "text": "New York",
+          "type": "CITY"
+        },
+        {
+          "text": "10013",
+          "type": "ZIPCODE"
+        }
+      ]
+    }
+  }
+]

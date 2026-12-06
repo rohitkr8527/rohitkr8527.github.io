@@ -1,0 +1,346 @@
+{
+  "growth": [
+    {
+      "title": "Channel conversion",
+      "headers": [
+        "Channel",
+        "Leads",
+        "Won",
+        "Rate"
+      ],
+      "rows": [
+        [
+          "Referral",
+          83,
+          21,
+          "25.3%"
+        ],
+        [
+          "Email",
+          111,
+          14,
+          "12.6%"
+        ],
+        [
+          "Google Ads",
+          90,
+          6,
+          "6.7%"
+        ],
+        [
+          "Webinar",
+          52,
+          4,
+          "7.7%"
+        ],
+        [
+          "LinkedIn",
+          76,
+          1,
+          "1.3%"
+        ],
+        [
+          "Organic Search",
+          88,
+          2,
+          "2.3%"
+        ]
+      ]
+    },
+    {
+      "title": "Channel efficiency",
+      "headers": [
+        "Channel",
+        "Leads",
+        "Customers",
+        "Revenue",
+        "Cost/customer",
+        "ROAS"
+      ],
+      "rows": [
+        [
+          "Referral",
+          83,
+          21,
+          "$302,842.81",
+          "$49.37",
+          "292.08\u00d7"
+        ],
+        [
+          "Email",
+          111,
+          14,
+          "$155,493.06",
+          "$146.35",
+          "75.89\u00d7"
+        ],
+        [
+          "Google Ads",
+          90,
+          6,
+          "$53,287.59",
+          "$1,121.41",
+          "7.92\u00d7"
+        ],
+        [
+          "Webinar",
+          52,
+          4,
+          "$48,246.30",
+          "$609.77",
+          "19.78\u00d7"
+        ],
+        [
+          "LinkedIn",
+          76,
+          1,
+          "$13,701.21",
+          "$6,902.85",
+          "1.98\u00d7"
+        ],
+        [
+          "Organic Search",
+          88,
+          2,
+          "$12,034.67",
+          "$375.54",
+          "16.02\u00d7"
+        ]
+      ]
+    },
+    {
+      "title": "Top five campaigns by attributed revenue",
+      "headers": [
+        "Campaign",
+        "Channel",
+        "Leads",
+        "Won",
+        "Revenue",
+        "ROAS"
+      ],
+      "rows": [
+        [
+          "Customer Referral",
+          "Referral",
+          48,
+          12,
+          "$173,711.95",
+          "286.29\u00d7"
+        ],
+        [
+          "Partner Referral",
+          "Referral",
+          35,
+          9,
+          "$129,130.86",
+          "300.25\u00d7"
+        ],
+        [
+          "Product Update",
+          "Email",
+          38,
+          5,
+          "$70,795.55",
+          "94.19\u00d7"
+        ],
+        [
+          "Nurture Flow",
+          "Email",
+          35,
+          5,
+          "$44,140.62",
+          "69.12\u00d7"
+        ],
+        [
+          "Reactivation",
+          "Email",
+          38,
+          4,
+          "$40,556.89",
+          "61.57\u00d7"
+        ]
+      ]
+    },
+    {
+      "title": "Company size",
+      "headers": [
+        "Company size",
+        "Leads",
+        "Won",
+        "Conversion"
+      ],
+      "rows": [
+        [
+          "Enterprise",
+          106,
+          12,
+          "11.3%"
+        ],
+        [
+          "Mid-Market",
+          183,
+          18,
+          "9.8%"
+        ],
+        [
+          "SMB",
+          211,
+          18,
+          "8.5%"
+        ]
+      ]
+    },
+    {
+      "title": "Industry",
+      "headers": [
+        "Industry",
+        "Leads",
+        "Won",
+        "Conversion"
+      ],
+      "rows": [
+        [
+          "Finance",
+          69,
+          10,
+          "14.5%"
+        ],
+        [
+          "Manufacturing",
+          71,
+          9,
+          "12.7%"
+        ],
+        [
+          "Healthcare",
+          96,
+          10,
+          "10.4%"
+        ],
+        [
+          "Retail",
+          80,
+          8,
+          "10.0%"
+        ],
+        [
+          "Logistics",
+          89,
+          6,
+          "6.7%"
+        ],
+        [
+          "SaaS",
+          95,
+          5,
+          "5.3%"
+        ]
+      ]
+    },
+    {
+      "title": "Cohort conversion",
+      "headers": [
+        "Month",
+        "Leads",
+        "Customers",
+        "Conversion",
+        "Trailing three months"
+      ],
+      "rows": [
+        [
+          "Jan",
+          95,
+          13,
+          "13.68%",
+          "13.68%"
+        ],
+        [
+          "Feb",
+          86,
+          12,
+          "13.95%",
+          "13.81%"
+        ],
+        [
+          "Mar",
+          72,
+          7,
+          "9.72%",
+          "12.65%"
+        ],
+        [
+          "Apr",
+          81,
+          3,
+          "3.70%",
+          "9.21%"
+        ],
+        [
+          "May",
+          75,
+          5,
+          "6.67%",
+          "6.58%"
+        ],
+        [
+          "Jun",
+          91,
+          8,
+          "8.79%",
+          "6.48%"
+        ]
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "title": "Individual vendor shares",
+      "headers": [
+        "Vendor",
+        "Spend share"
+      ],
+      "rows": [
+        [
+          "Diageo North America",
+          "16.3%"
+        ],
+        [
+          "Martignetti Companies",
+          "8.3%"
+        ],
+        [
+          "Pernod Ricard USA",
+          "7.8%"
+        ],
+        [
+          "Jim Beam Brands",
+          "7.6%"
+        ],
+        [
+          "Bacardi USA",
+          "5.7%"
+        ],
+        [
+          "Constellation Brands",
+          "5.0%"
+        ],
+        [
+          "Brown-Forman",
+          "4.3%"
+        ],
+        [
+          "E. & J. Gallo Winery",
+          "3.9%"
+        ],
+        [
+          "Ultra Beverage Company",
+          "3.6%"
+        ],
+        [
+          "M. S. Walker",
+          "3.2%"
+        ]
+      ]
+    }
+  ]
+}
