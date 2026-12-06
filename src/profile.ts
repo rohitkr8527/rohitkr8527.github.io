@@ -23,7 +23,7 @@ export const education = {
 export const experience = {
   company: 'Maksasoft',
   role: 'AI Engineer Intern',
-  dates: 'May–Nov 2026',
+  dates: 'May–Dec 2026',
   location: 'Remote',
   summary: 'I built and deployed a multilingual voice pipeline that generated AI replies in English and 11 Indian languages.',
   contributions: [

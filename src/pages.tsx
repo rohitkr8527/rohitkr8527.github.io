@@ -38,9 +38,9 @@ export function Home() {
         <div className="portfolio-credentials">
           <p>Background</p>
           <ul className="credentials">
+            <li><ExternalLink className="credential-with-logo" href={profile.kaggle}><img src="/kaggle-icon.png" width="24" height="24" alt="" /><span>Kaggle Expert <small>Code &amp; Datasets</small></span></ExternalLink></li>
             <li><ExternalLink className="credential-with-logo" href={education.url}><img src="/iitg-emblem.png" width="24" height="24" alt="" /><span>{education.school}<small>B.Tech · Class of 2026</small></span></ExternalLink></li>
             <li><a className="credential-with-logo" href="/experience/"><BriefcaseBusiness size={21} aria-hidden /><span>{experience.company}<small>{experience.dates}</small></span></a></li>
-            <li><ExternalLink className="credential-with-logo" href={profile.kaggle}><img src="/kaggle-icon.png" width="24" height="24" alt="" /><span>Kaggle Expert <small>Code &amp; Datasets</small></span></ExternalLink></li>
           </ul>
         </div>
       </div>
