@@ -34,7 +34,8 @@ export function pageMeta(path: string) {
     title: page?.title ?? (project ? project.title + ' · Rohit Kumar' : 'Page unavailable · Rohit Kumar'),
     description: page?.description ?? project?.summary ?? 'Find portfolio projects and contact information for Rohit Kumar.',
     canonical: site + (path === notFoundPath ? '/404.html' : path),
-    image: site + '/social/' + (project?.slug ?? 'portfolio') + '.png',
+    image: site + '/social/' + (project?.slug ?? (path === '/' ? 'homepage' : 'portfolio')) + '.png',
+    imageAlt: path === '/' ? 'Rohit Kumar’s portfolio homepage with his portrait and credentials' : undefined,
   }
 }
 

@@ -6,6 +6,7 @@ The site uses the author’s supplied portfolio brief, public repositories and r
 | --- | --- |
 | Profile, education, location and resume | The author’s recent resume drafts and [LinkedIn profile](https://www.linkedin.com/in/rohitkmr8527/) corroborate the B.Tech in Chemical Science and Technology at IIT Guwahati (2022–2026) and Faridabad, India. The author confirmed openness to relocation anywhere. The website PDF is a new one-page public version. |
 | Homepage portrait | Headshot PNG supplied by Rohit in this conversation, encoded as an upright 800 px JPEG. The homepage displays it in the circular portrait slot. |
+| Homepage link preview | A 1200 × 630 browser capture of the portfolio homepage showing the supplied portrait and credential row. |
 | IIT Guwahati emblem | [Official institute site icon](https://www.iitg.ac.in/favicon/android-icon-192x192.png), displayed inline beside the education credential. |
 | Kaggle mark | [Official Kaggle site icon](https://www.kaggle.com/static/images/favicon-new.ico), displayed inline beside the Kaggle Expert credential. |
 | Maksasoft and Kaggle Code/Datasets Expert | The author confirmed the remote AI Engineer Intern dates as May to December 2026. The author’s resume drafts document cloning from 8–30 second reference clips, FastAPI and WebSocket streaming, replies in English and 11 Indian languages, and on-demand GPU deployment to Modal. The portfolio brief identifies the credentials and the [public Kaggle profile](https://www.kaggle.com/rohit8527kmr7518) is linked. |
