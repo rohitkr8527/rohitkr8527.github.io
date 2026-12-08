@@ -7,7 +7,7 @@ const site = 'https://rohitkr8527.github.io'
 const top = {
   '/': { page: Home, title: 'Rohit Kumar · Applied AI / ML Engineer', description: 'Rohit Kumar builds and benchmarks applied AI and machine learning systems. Based in Faridabad, India, and open to relocation anywhere.' },
   '/work/': { page: Explorer, title: 'Project Explorer · Rohit Kumar', description: 'Explore applied AI, machine learning, business analytics and MLOps projects by Rohit Kumar.' },
-  '/experience/': { page: ExperiencePage, title: 'Professional Experience · Rohit Kumar', description: 'Rohit Kumar’s AI engineering internship at Maksasoft, building and deploying multilingual voice systems with FastAPI, WebSockets and Modal.' },
+  '/experience/': { page: ExperiencePage, title: 'Professional Experience · Rohit Kumar', description: 'Rohit Kumar’s AI engineering internship at Maksasoft, building a streaming voice assistant for 12 languages with FastAPI, Maya 2 Native and Modal.' },
   '/about/': { page: About, title: 'About · Rohit Kumar', description: 'Rohit Kumar’s background, IIT Guwahati education, Kaggle credentials and technical capabilities.' },
   '/resume/': { page: Resume, title: 'Resume · Rohit Kumar', description: 'Rohit Kumar’s experience, applied AI and analytics projects, technical capabilities and education.' },
   '/contact/': { page: ContactPage, title: 'Contact · Rohit Kumar', description: 'Contact Rohit Kumar by email or LinkedIn about applied AI, data and analytics opportunities.' },

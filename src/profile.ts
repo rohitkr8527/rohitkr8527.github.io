@@ -25,11 +25,11 @@ export const experience = {
   role: 'AI Engineer Intern',
   dates: 'May–Dec 2026',
   location: 'Remote',
-  summary: 'I built and deployed a multilingual voice pipeline that generated AI replies in English and 11 Indian languages.',
+  summary: 'I built a voice assistant that answers typed and spoken questions in English and 11 Indian languages using a voice cloned from one recording provided with consent.',
   contributions: [
-    { title: 'Zero-shot voice cloning', detail: 'Built a pipeline that cloned voices from a single 8–30 second reference clip. Scored signal-to-noise ratio, clipping and silence to select a cleaner speech segment before cloning.' },
-    { title: 'Real-time voice backend', detail: 'Built a Python and FastAPI backend that connected speech-to-text, an LLM and voice cloning over WebSockets to generate replies in English and 11 Indian languages.' },
-    { title: 'GPU inference deployment', detail: 'Deployed speech and voice models as an on-demand serverless GPU service on Modal.' },
+    { title: 'Streaming voice assistant', detail: 'Built a Python and FastAPI backend that connects speech recognition, an LLM and text-to-speech. Streamed text and audio over WebSockets so playback could begin before the full reply was generated.' },
+    { title: 'Zero-shot voice cloning', detail: 'Built a voice enrollment pipeline that extracts 3–10 seconds of clear speech from a single 8–30 second recording provided with consent and verifies that the transcript matches the exact audio used for cloning.' },
+    { title: 'Speech synthesis in 12 languages', detail: 'Migrated text-to-speech to Maya 2 Native on Modal GPUs for English and 11 Indian languages. Added language routing so users could mirror their input language, set a preference or switch languages for a single reply.' },
   ],
 }
 
