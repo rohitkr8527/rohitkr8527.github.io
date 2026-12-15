@@ -1,13 +1,13 @@
 ﻿import { ArrowLeft, ArrowUpRight, Maximize2, X } from 'lucide-react'
 import { useRef } from 'react'
 import { AnalystReplay, GrowthEvidence, PrivacyEvidence, VendorEvidence, VideoEvidence } from './evidence'
-import { categories, flagship, repoUrl, type Project } from './projects'
+import { categories, selectedProjects, repoUrl, type Project } from './projects'
 import { Action, ExternalLink, Eyebrow, Figure, Flow, Metrics } from './ui'
 
 function Architecture({ project }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return <section className="case-module" id="architecture">
-    <div className="case-module-heading"><h2>How it works.</h2><button className="action action-outline" onClick={() => dialog.current?.showModal()}><Maximize2 size={15} aria-hidden /> Enlarge diagram</button></div>
+    <div className="case-module-heading"><h2>Workflow</h2><button className="action action-outline" onClick={() => dialog.current?.showModal()}><Maximize2 size={15} aria-hidden /> Enlarge diagram</button></div>
     <Flow steps={project.flow} />
     <dialog ref={dialog} className="media-dialog" aria-label={project.title + ' workflow'} onClick={(event) => {
       if (event.target === event.currentTarget) event.currentTarget.close()
@@ -20,7 +20,7 @@ function Architecture({ project }: { project: Project }) {
 
 export default function CaseStudy({ project }: { project: Project }) {
   const { slug, media, metrics } = project
-  const related = flagship.filter((item) => item.slug !== slug && item.categories.some((key) => project.categories.includes(key))).slice(0, 2)
+  const related = selectedProjects.filter((item) => item.slug !== slug && item.categories.some((key) => project.categories.includes(key))).slice(0, 2)
   return <article className="shell page case-study">
     <a href="/work/" className="text-link breadcrumb"><ArrowLeft size={15} aria-hidden /> All projects</a>
     <div className={'case-heading tint-' + project.accent}>
@@ -43,7 +43,7 @@ export default function CaseStudy({ project }: { project: Project }) {
     <Architecture project={project} />
     <div className="case-prose">{project.sections.map(([title, paragraphs]) => <section key={title} className="case-text"><h2>{title}</h2>
       {paragraphs.map((item) => <p key={item}>{item}</p>)}</section>)}</div>
-    {project.sources && <section className="case-module"><h2>Sources &amp; artifacts</h2><ul className="source-list">
+    {project.sources && <section className="case-module"><h2>Sources</h2><ul className="source-list">
       {project.sources.map((item) => <li key={item.url}><ExternalLink href={item.url}>{item.label}<ArrowUpRight size={16} aria-hidden /></ExternalLink></li>)}</ul></section>}
     {related.length > 0 && <section className="case-module"><h2>Related work</h2><div className="related">{related.map((item) =>
       <Action key={item.slug} href={'/work/' + item.slug + '/'}>{item.title}</Action>)}</div></section>}

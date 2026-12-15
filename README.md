@@ -1,6 +1,6 @@
 ﻿# Rohit Kumar · Data & AI Portfolio
 
-A static React and TypeScript portfolio for data analytics and business intelligence. It includes four flagship case studies, supporting analytics and applied AI work, a shareable project explorer and an evidence-backed investigation replay. The homepage adapts [Shah’s Personal Portfolio Template](https://www.figma.com/community/file/1116316830579955404/personal-portfolio-template) with Rohit’s portrait, verified credentials, case studies, and direct contact links.
+A static React and TypeScript portfolio for data analytics and business intelligence. It includes four featured projects, additional analytics and applied AI work, and a filterable project index. The homepage adapts [Shah’s Personal Portfolio Template](https://www.figma.com/community/file/1116316830579955404/personal-portfolio-template) with Rohit’s portrait, verified credentials, case studies, and direct contact links.
 
 ## Local development
 

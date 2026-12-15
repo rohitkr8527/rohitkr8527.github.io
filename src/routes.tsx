@@ -7,7 +7,7 @@ import { Action, Footer, Header } from './ui'
 const site = 'https://rohitkr8527.github.io'
 const top = {
   '/': { page: Home, title: 'Rohit Kumar · Data Analyst & Business Intelligence', description: profile.summary },
-  '/work/': { page: Explorer, title: 'Project Explorer · Rohit Kumar', description: 'Explore Rohit Kumar’s work in growth analytics, procurement, business intelligence, predictive modeling and applied AI.' },
+  '/work/': { page: Explorer, title: 'Projects · Rohit Kumar', description: 'Rohit Kumar’s projects in growth analytics, procurement, predictive modeling and applied AI.' },
   '/experience/': { page: ExperiencePage, title: 'Professional Experience · Rohit Kumar', description: 'Rohit Kumar’s AI engineering internship at Maksasoft, building a streaming voice assistant for 12 languages with FastAPI, Maya 2 Native and Modal.' },
   '/about/': { page: About, title: 'About · Rohit Kumar', description: 'Rohit Kumar’s background, IIT Guwahati education, Kaggle credentials and technical capabilities.' },
   '/resume/': { page: Resume, title: 'Resume · Rohit Kumar', description: 'Rohit Kumar’s experience, applied AI and analytics projects, technical capabilities and education.' },
@@ -35,15 +35,15 @@ export function pageMeta(path: string) {
     title: page?.title ?? (project ? project.title + ' · Rohit Kumar' : 'Page unavailable · Rohit Kumar'),
     description: page?.description ?? project?.summary ?? 'Find portfolio projects and contact information for Rohit Kumar.',
     canonical: site + (path === notFoundPath ? '/404.html' : path),
-    image: site + '/social/' + (project?.slug ?? (path === '/' ? 'homepage' : 'portfolio')) + '.png',
-    imageAlt: path === '/' ? 'Rohit Kumar’s portfolio homepage with his portrait and credentials' : undefined,
+    image: site + '/social/' + (project?.slug ?? 'homepage') + '.png',
+    imageAlt: project ? undefined : 'Rohit Kumar’s portfolio homepage with his portrait and credentials',
   }
 }
 
 function NotFound() {
   return <div className="shell page">
-    <PageHeading label="404" title="Page unavailable." description="Find the current case studies in the project explorer." />
-    <Action href="/work/" variant="primary">Explore projects</Action>
+    <PageHeading title="Page not found" />
+    <Action href="/work/" variant="primary">View projects</Action>
   </div>
 }
 

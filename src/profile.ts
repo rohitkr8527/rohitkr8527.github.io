@@ -1,9 +1,9 @@
 ﻿export const profile = {
   name: 'Rohit Kumar',
-  targetRole: 'Data Analyst · Business Analytics · BI',
-  summary: 'I use SQL, Python and Power BI to investigate where leads drop out, where procurement spend concentrates, and which customers are likely to respond to an offer.',
+  targetRole: 'Data Analyst | Business Intelligence',
+  summary: 'I use SQL, Python and Power BI to analyze sales funnels, supplier spending and customer behavior.',
   location: 'Faridabad, India',
-  relocation: 'Open to relocation anywhere',
+  relocation: 'Open to relocation',
   portrait: '/rohit-kumar.jpg',
   email: 'rohitkr7518@gmail.com',
   github: 'https://github.com/rohitkr8527',
@@ -30,13 +30,13 @@ export const experience = {
   contributions: [
     { title: 'Streaming voice assistant', detail: 'Built a Python and FastAPI backend that connects speech recognition, an LLM and text-to-speech. Streamed text and audio over WebSockets so playback could begin before the full reply was generated.' },
     { title: 'Zero-shot voice cloning', detail: 'Built a voice enrollment pipeline that extracts 3–10 seconds of clear speech from a single 8–30 second recording provided with consent and verifies that the transcript matches the exact audio used for cloning.' },
-    { title: 'Speech synthesis in 12 languages', detail: 'Migrated text-to-speech to Maya 2 Native on Modal GPUs for English and 11 Indian languages. Added language routing so users could mirror their input language, set a preference or switch languages for a single reply.' },
+    { title: 'Language routing', detail: 'Ran Maya 2 Native on Modal GPUs and added language selection. Users could match their input language, set a preference or switch languages for one reply.' },
   ],
 }
 
 export const capabilities = [
-  { title: 'Data & Business Analytics', description: 'Model customer and vendor data, define KPIs, and translate funnel, cohort and inventory analysis into decisions.', tools: 'SQL · Python · Power BI · SciPy', href: '/work/b2b-growth-funnel/' },
-  { title: 'Business Intelligence', description: 'Define KPIs and build reporting views for stage conversion, acquisition cost and cohort performance.', tools: 'Power BI · DAX · MySQL', href: '/work/b2b-growth-funnel/' },
-  { title: 'Predictive Analytics', description: 'Evaluate classifiers on imbalanced data and quantify the trade-offs behind a decision threshold.', tools: 'CatBoost · scikit-learn · pandas', href: '/work/vehicle-insurance-interest/' },
-  { title: 'Analytics Automation', description: 'Build tools that turn business questions into query results, documented analysis and evidence-backed answers.', tools: 'MySQL · Python · FastAPI · LLM evaluation', href: '/work/ai-data-analyst/' },
+  { title: 'Data Analysis', tools: 'SQL · Python · pandas · SciPy' },
+  { title: 'Business Intelligence', tools: 'Power BI · DAX · MySQL' },
+  { title: 'Predictive Analytics', tools: 'CatBoost · scikit-learn · SMOTEENN' },
+  { title: 'Analytics Automation', tools: 'MySQL · Python · FastAPI · LLM evaluation' },
 ]

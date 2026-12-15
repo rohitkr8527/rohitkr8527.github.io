@@ -92,7 +92,6 @@ export function AnalystReplay() {
   return <section className="case-module" id="replay" aria-labelledby="replay-heading">
     <Eyebrow>Recorded investigation · Classicmodels sample data</Eyebrow>
     <h2 id="replay-heading">Why did motorcycle revenue fall?</h2>
-    <p>Follow an investigation from the recorded walkthrough. Each stage replays published evidence using precomputed results.</p>
     <div className="replay">
       <div className="replay-steps" role="group" aria-label="Investigation stage">{stages.map(({ name, icon: Icon }, i) =>
         <button key={name} onClick={() => setIndex(i)} aria-pressed={index === i}><Icon size={17} aria-hidden />{name}</button>)}</div>
@@ -117,9 +116,9 @@ const growthCharts: ChartData[] = [
 
 export function GrowthEvidence({ media }: { media: Media[] }) {
   return <section className="case-module" aria-labelledby="growth-evidence">
-    <Eyebrow>Dataset results</Eyebrow><h2 id="growth-evidence">Follow the funnel.</h2>
+    <h2 id="growth-evidence">Funnel and channel data</h2>
     <ChartViews charts={growthCharts} />
-    <h3 className="media-heading">Dashboard and data views</h3>
+    <h3 className="media-heading">Power BI dashboard and charts</h3>
     <div className="media-grid">{media.map((item, i) => <Figure media={item} key={item.file} eager={i === 0} />)}</div>
     <SourceTables tables={chartData.growth} />
   </section>
@@ -142,8 +141,8 @@ export function PrivacyEvidence({ media }: { media: Media[] }) {
   return <>
     <section className="case-module" id="privacy-run" aria-labelledby="privacy-run-title">
       <Eyebrow>Recorded inference · Synthetic test inputs</Eyebrow>
-      <h2 id="privacy-run-title">Inspect what the model redacts.</h2>
-      <p>These outputs came from the released PrivacyGuard adapter running locally on a 4-bit Qwen3-4B base.</p>
+      <h2 id="privacy-run-title">Redaction examples</h2>
+      <p>Local run using the released adapter and a 4-bit Qwen3-4B model.</p>
       <div className="standalone-figure"><Figure media={media[0]!} /></div>
       <div className="source-tables" id="privacy-output">
         {[...privacyRuns].reverse().map(run => {
@@ -163,7 +162,7 @@ export function PrivacyEvidence({ media }: { media: Media[] }) {
       </div>
     </section>
     <section className="case-module" aria-labelledby="privacy-evidence">
-      <Eyebrow>Model evaluation</Eyebrow><h2 id="privacy-evidence">Before and after fine-tuning.</h2>
+      <h2 id="privacy-evidence">Fine-tuning results</h2>
       <ChartViews charts={privacyCharts} />
       <div className="standalone-figure"><Figure media={media[1]!} /></div>
     </section>
@@ -189,8 +188,7 @@ export function VideoEvidence({ media }: { media: Media }) {
   const result = benchmarkReplay[index]!
   return <>
     <section className="case-module" id="video-replay" aria-labelledby="video-replay-title">
-      <Eyebrow>Recorded benchmark replay</Eyebrow><h2 id="video-replay-title">See what VideoRAG answers and when it abstains.</h2>
-      <p>The walkthrough plays two answers from the published benchmark in the original Streamlit interface.</p>
+      <h2 id="video-replay-title">Recorded answers</h2>
       <div className="standalone-figure"><Figure media={media} /></div>
       <div className="replay" id="video-replay-text">
         <div className="filters compact-filters" role="group" aria-label="Recorded answers">
@@ -202,7 +200,7 @@ export function VideoEvidence({ media }: { media: Media }) {
         </div>
       </div>
     </section>
-    <section className="case-module" aria-labelledby="retrieval-evidence"><Eyebrow>Retrieval ablation</Eyebrow><h2 id="retrieval-evidence">Which retrieval stage earns its cost?</h2>
+    <section className="case-module" aria-labelledby="retrieval-evidence"><h2 id="retrieval-evidence">Retrieval comparison</h2>
     <Chart data={{ title: 'Recall@1 by retrieval strategy', note: '100 answerable questions, zero LLM calls. The full pipeline benchmark reports 87% Recall@1.', format: 'percent',
       labels: ['Dense', 'BM25', 'Hybrid', 'Reranked'], series: [{ label: 'Recall@1', values: [80, 65, 80, 88] }] }} />
     </section>
@@ -210,7 +208,7 @@ export function VideoEvidence({ media }: { media: Media }) {
 }
 
 export function VendorEvidence({ media }: { media: Media[] }) {
-  return <section className="case-module" aria-labelledby="vendor-evidence"><Eyebrow>Executive summary · dataset results</Eyebrow><h2 id="vendor-evidence">Where procurement spend concentrates.</h2>
+  return <section className="case-module" aria-labelledby="vendor-evidence"><h2 id="vendor-evidence">Vendor spending and unit costs</h2>
     <ChartViews charts={[
       { title: 'Share of procurement spend', note: 'Other vendors represent the remainder after the top 10.', format: 'percent',
         labels: ['Top 10', 'Other vendors'], series: [{ label: 'Share', values: [65.33, 34.67] }] },

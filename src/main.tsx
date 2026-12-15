@@ -1,7 +1,6 @@
 ﻿import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App, caseProject, normalizePath, pageMeta } from './routes'
 import '@fontsource-variable/inter/wght.css'
-import '@fontsource-variable/raleway/wght.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-600.css'
 import '@fontsource/ibm-plex-mono/latin-700.css'
