@@ -1,7 +1,7 @@
 ﻿export const categories = {
-  ai: 'AI & Generative AI',
-  ml: 'Machine Learning & Data Science',
   analytics: 'Data & Business Analytics',
+  ml: 'Machine Learning & Data Science',
+  ai: 'AI & Generative AI',
   engineering: 'Engineering & MLOps',
 } as const
 
@@ -37,41 +37,10 @@ const vendor = 'vendor-performance-data-analysis'
 
 export const flagship: Project[] = [
   {
-    slug: 'ai-data-analyst', title: 'Multi-Agent AI Data Analyst', repo: analyst, categories: ['ai', 'analytics', 'engineering'],
-    stack: ['FastAPI', 'MySQL', 'Python', 'Docker', 'React'], accent: 'green',
-    summary: 'Ask a business question in plain language and follow the evidence from read-only SQL through analysis and independent review.',
-    result: 'AST-validated SQL, Docker-isolated analysis, and evidence-reviewed answers',
-    metrics: [
-      { value: '48/48', label: 'Historical cases passed', detail: 'Classicmodels baseline, including a targeted rerun' },
-      { value: '50', label: 'Current evaluation cases', detail: 'Across nine categories' },
-      { value: '4.7 s', label: 'Historical median latency', detail: '14.8 s at p95' },
-    ],
-    media: [{ file: 'analyst-poster.webp', label: 'Recorded investigation walkthrough', alt: 'The AI Data Analyst interface showing the investigation trace and evidence collected for a motorcycle revenue decline.',
-      video: { file: 'analyst-demo.mp4', transcript: '/work/ai-data-analyst/#replay' } }],
-    flow: [
-      ['Plan', 'The planner uses the schema catalog to choose a direct lookup or a multi-step investigation.'],
-      ['Query', 'A SQL analyst requests data through a read-only MySQL gateway with sqlglot AST validation.'],
-      ['Analyze', 'A Python analyst or a deterministic calculator works on evidence in a disposable Docker container.'],
-      ['Review', 'The orchestrator resolves numeric claims to result cells and the reviewer inspects the draft and methods.'],
-      ['Deliver', 'FastAPI returns findings, evidence, steps and limitations to the React interface.'],
-    ],
-    sections: [
-      ['From lookup to investigation', ['A lookup can often be answered with one result table. A revenue decline requires a different workflow: verify the premise, retrieve comparable slices, then test plausible drivers such as a price change or a shift in the products sold.', 'The planner, SQL analyst, Python analyst and evidence reviewer have scoped responsibilities. The direct table path returns a compact result, while the investigation path can iterate through new evidence and revise the interpretation.']],
-      ['Keeping the output grounded', ['The orchestrator resolves numeric references against actual result cells before publishing a finding. The reviewer checks whether the cited data and SQL or Python methods support the interpretation, and can request a feasible follow-up check.', 'The read-only transaction, AST validation, isolated Python worker and request budgets constrain each stage. A request allows up to 12 model calls, four SQL attempts and four sandbox runs, with a 75-second wall-clock deadline. The workflow can return partial evidence with limitations when a dependency or budget interrupts it.']],
-      ['Reading the evaluation', ['The Classicmodels suite grades against live reference SQL and checks database invariants. Its current inventory includes 50 cases. The report records an initial 47/48 sweep and a successful targeted rerun of the remaining case after changing the SQL analyst model.', 'The reference tests cover one database and fixture-specific questions. Multi-step analysis depends on catalog quality and available evidence. A wider evaluation across business schemas would test how well the approach transfers.']],
-    ],
-    sources: [
-      source(analyst, 'evals/README.md', 'Evaluation protocol and historical baseline'),
-      source(analyst, 'backend/app/orchestration/workflow.py', 'Orchestrator, budgets and grounding'),
-      source(analyst, 'scripts/demo.sql', 'Synthetic revenue-decomposition fixture'),
-      source(analyst, 'docs/demo.mp4', 'Original walkthrough video'),
-    ],
-  },
-  {
     slug: 'b2b-growth-funnel', title: 'B2B Growth Funnel & Marketing Analytics', repo: growth, categories: ['analytics'],
     stack: ['MySQL', 'Python', 'pandas', 'Power BI', 'DAX'], accent: 'sand',
     summary: 'Follow acquired leads through qualification and purchase to find where conversion drops and which channels contribute revenue.',
-    result: 'Flagged a 49.3% sales qualification rate and found 78% of revenue in Referral and Email',
+    result: '147 of 298 marketing-qualified leads progressed to sales qualification',
     metrics: [
       { value: '9.60%', label: 'Lead-to-customer conversion', detail: '48 customers from 500 leads' },
       { value: '$585.61K', label: 'Revenue in the dataset', detail: 'Across six acquisition channels' },
@@ -102,6 +71,101 @@ export const flagship: Project[] = [
       { label: 'Original Power BI screenshots', url: repoUrl(growth) + '/tree/main/powerbi/screenshots' },
     ],
   },
+  {
+    slug: 'vendor-performance', title: 'Vendor Performance & Inventory Analytics', repo: vendor, categories: ['analytics', 'ml'],
+    stack: ['SQLite', 'Python', 'pandas', 'SciPy', 'Power BI'], accent: 'sand',
+    summary: 'Analyze retail purchasing, sales and inventory records to surface supplier concentration, margin and stock exposure.',
+    result: 'The top 10 vendors account for 65.33% of procurement spend',
+    metrics: [
+      { value: '~15.6M', label: 'Source records analyzed', detail: 'Six input tables' },
+      { value: '65.33%', label: 'Top-10 vendor concentration', detail: 'Share of procurement spend' },
+      { value: '$79.70M', label: 'Ending inventory at retail', detail: 'Snapshot-based valuation' },
+    ],
+    media: [
+      { file: 'vendors-pareto.png', label: 'Vendor procurement concentration · portfolio redraw', alt: 'Top ten vendors account for 65.33 percent of procurement spend, with 34.67 percent across remaining vendors.' },
+      { file: 'vendors-cost.png', label: 'Purchase volume and unit cost · portfolio redraw', alt: 'Mean and median unit purchase cost for small, medium and large purchase orders.' },
+    ],
+    flow: [
+      ['Ingest', 'Load six retail CSVs into SQLite in chunks.'],
+      ['Aggregate', 'Build a vendor–brand summary from purchasing, sales, pricing and freight data.'],
+      ['Analyze', 'Study procurement Pareto, profitability, inventory and confidence intervals in Python.'],
+      ['Report', 'Build DAX measures and visual summaries in Power BI for sourcing and inventory decisions.'],
+    ],
+    sections: [
+      ['Supplier exposure and stock decisions', ['A supplier accounting for a large share of spend merits a continuity plan. Procurement also needs to distinguish brands with low sell-through and high capital exposure from brands that could justify a focused promotion.', 'The dataset reports $452.06M in sales and $321.90M in procurement spend. The top-10 vendor share is 65.33%, supporting a targeted review of sourcing dependencies.']],
+      ['How profit and inventory are estimated', ['Estimated gross profit is $138.47M and weighted gross margin is 30.66% on the reported cost-matched sales. Estimated cost of goods sold uses weighted purchase cost at the vendor–brand level, so these are analytical estimates.', 'The $79.70M ending inventory figure applies retail prices to the ending stock snapshot. It describes retail-value exposure and cannot substitute for acquisition cost or realizable value.']],
+      ['Statistical checks and follow-up', ['The notebooks compare vendor-tier margins with confidence intervals and hypothesis testing. The order-tier analysis identifies a relationship between purchase volume and unit cost. Product mix or vendor composition could contribute to that pattern.', 'Prioritize supplier contingency planning, inventory review for high-value slow movers, and small promotion tests on high-margin brands. The repository findings inform these decisions, with impact to be measured after implementation.']],
+    ],
+    sources: [
+      source(vendor, 'README.md', 'KPI definitions, assumptions and decision summary'),
+      source(vendor, 'data/DATA_CARD.md', 'Input datasets and coverage'),
+      source(vendor, 'notebooks/02_vendor_performance_and_business_analytics.ipynb', 'Statistical analysis notebook'),
+      source(vendor, 'dashboard/vendor_performance.pbix', 'Power BI report file'),
+    ],
+  },
+  {
+    slug: 'ai-data-analyst', title: 'Multi-Agent AI Data Analyst', repo: analyst, categories: ['analytics', 'ai', 'engineering'],
+    stack: ['FastAPI', 'MySQL', 'Python', 'Docker', 'React'], accent: 'green',
+    summary: 'Investigate a revenue change from a plain-language question and trace the contributing factors back to SQL results.',
+    result: 'Replay traces a motorcycle revenue decline to changes in units sold and product mix in a demo dataset',
+    metrics: [
+      { value: '48/48', label: 'Historical cases passed', detail: 'Classicmodels baseline, including a targeted rerun' },
+      { value: '50', label: 'Current evaluation cases', detail: 'Across nine categories' },
+      { value: '4.7 s', label: 'Historical median latency', detail: '14.8 s at p95' },
+    ],
+    media: [{ file: 'analyst-poster.webp', label: 'Recorded investigation walkthrough', alt: 'The AI Data Analyst interface showing the investigation trace and evidence collected for a motorcycle revenue decline.',
+      video: { file: 'analyst-demo.mp4', transcript: '/work/ai-data-analyst/#replay' } }],
+    flow: [
+      ['Plan', 'The planner uses the schema catalog to choose a direct lookup or a multi-step investigation.'],
+      ['Query', 'A SQL analyst requests data through a read-only MySQL gateway with sqlglot AST validation.'],
+      ['Analyze', 'A Python analyst or a deterministic calculator works on evidence in a disposable Docker container.'],
+      ['Review', 'The orchestrator resolves numeric claims to result cells and the reviewer inspects the draft and methods.'],
+      ['Deliver', 'FastAPI returns findings, evidence, steps and limitations to the React interface.'],
+    ],
+    sections: [
+      ['From lookup to investigation', ['A lookup can often be answered with one result table. A revenue decline requires a different workflow: verify the premise, retrieve comparable slices, then test plausible drivers such as a price change or a shift in the products sold.', 'The planner, SQL analyst, Python analyst and evidence reviewer have scoped responsibilities. The direct table path returns a compact result, while the investigation path can iterate through new evidence and revise the interpretation.']],
+      ['Keeping the output grounded', ['The orchestrator resolves numeric references against actual result cells before publishing a finding. The reviewer checks whether the cited data and SQL or Python methods support the interpretation, and can request a feasible follow-up check.', 'The read-only transaction, AST validation, isolated Python worker and request budgets constrain each stage. A request allows up to 12 model calls, four SQL attempts and four sandbox runs, with a 75-second wall-clock deadline. The workflow can return partial evidence with limitations when a dependency or budget interrupts it.']],
+      ['Reading the evaluation', ['The Classicmodels suite grades against live reference SQL and checks database invariants. Its current inventory includes 50 cases. The report records an initial 47/48 sweep and a successful targeted rerun of the remaining case after changing the SQL analyst model.', 'The reference tests cover one database and fixture-specific questions. Multi-step analysis depends on catalog quality and available evidence. A wider evaluation across business schemas would test how well the approach transfers.']],
+    ],
+    sources: [
+      source(analyst, 'evals/README.md', 'Evaluation protocol and historical baseline'),
+      source(analyst, 'backend/app/orchestration/workflow.py', 'Orchestrator, budgets and grounding'),
+      source(analyst, 'scripts/demo.sql', 'Synthetic revenue-decomposition fixture'),
+      source(analyst, 'docs/demo.mp4', 'Original walkthrough video'),
+    ],
+  },
+  {
+    slug: 'vehicle-insurance-interest', title: 'Vehicle Insurance Interest Prediction', repo: insurance, categories: ['analytics', 'ml', 'engineering'],
+    stack: ['CatBoost', 'SMOTEENN', 'FastAPI', 'Docker', 'AWS'], accent: 'blue',
+    summary: 'Estimate which customers are likely to express interest in vehicle insurance and examine the trade-off between outreach volume and missed responses.',
+    result: '0.857 test ROC-AUC and 0.438 F1 in the CatBoost notebook experiment',
+    metrics: [
+      { value: '0.857', label: 'Test ROC-AUC', detail: 'CatBoost notebook holdout' },
+      { value: '0.438', label: 'Test F1', detail: 'Same holdout, default decision threshold' },
+      { value: '95,278', label: 'Held-out rows', detail: 'Notebook split of 381,109 records' },
+    ],
+    flow: [
+      ['Ingest & validate', 'Read CSV or MongoDB input and enforce the schema and feature contract.'],
+      ['Train', 'Split the data, fit preprocessing and apply SMOTEENN on training rows before CatBoost.'],
+      ['Select & compare', 'Choose the threshold for validation F1 and compare candidate and incumbent on common test rows.'],
+      ['Package', 'Version the preprocessing, model and threshold together in an artifact.'],
+      ['Deploy & serve', 'GitHub Actions uses OIDC, ECR, S3 and Systems Manager to deliver a FastAPI container on EC2.'],
+    ],
+    sections: [
+      ['Who should receive an insurance offer?', ['An outreach team with limited capacity could rank customers by their likelihood of expressing interest in a vehicle insurance offer. The dataset’s Response field measures expressed interest. A campaign would need to track actual purchases and outreach costs to assess the value of that ranking.']],
+      ['What gets promoted', ['The exploratory notebook’s CatBoost holdout has 95,278 rows. At its default classification threshold, it achieved 0.857 ROC-AUC, 0.438 F1, 28.9% precision and 90.8% recall. The high recall came with 26,128 false positives, a meaningful cost for an outbound team.', 'The deployed pipeline has its own 60/20/20 split and chooses the threshold by validation F1. Promotion requires validation ROC-AUC of at least 0.60 and a test F1 gain of at least 0.02 over the approved model. Each pipeline run writes separate evaluation metrics to a JSON artifact.']],
+      ['From artifact to API', ['The serving artifact bundles preprocessing, CatBoost and the selected threshold. Separate liveness and readiness endpoints distinguish an available process from a loaded model. The deployment workflow uses short-lived AWS credentials and commit-tagged images.', 'The published demonstration uses HTTP. The repository roadmap calls for TLS, access controls, drift monitoring and rollback automation before broader production use.']],
+    ],
+    sources: [
+      source(insurance, 'README.md', 'Lifecycle, quality gates and design trade-offs'),
+      source(insurance, 'notebook/experiment.ipynb', 'CatBoost holdout results and confusion matrix'),
+      source(insurance, 'src/components/model_evaluation.py', 'Candidate comparison implementation'),
+      source(insurance, '.github/workflows/deploy-aws.yml', 'AWS delivery workflow'),
+    ],
+  },
+]
+
+export const additionalCaseStudies: Project[] = [
   {
     slug: 'privacyguard', title: 'PrivacyGuard', repo: privacy, categories: ['ai', 'ml'],
     stack: ['Qwen3-4B', 'QLoRA', 'vLLM', 'Modal', 'Streamlit'], accent: 'blue',
@@ -167,80 +231,17 @@ export const flagship: Project[] = [
       source(video, 'evaluation/results/raw_results.jsonl', 'Recorded answers and timestamp citations'),
     ],
   },
-  {
-    slug: 'vehicle-insurance-interest', title: 'Vehicle Insurance Interest Prediction', repo: insurance, categories: ['ml', 'engineering'],
-    stack: ['CatBoost', 'SMOTEENN', 'FastAPI', 'Docker', 'AWS'], accent: 'blue',
-    summary: 'Train, evaluate, promote and deploy a classifier for whether a customer is interested in a vehicle insurance offer.',
-    result: '0.857 test ROC-AUC and 0.438 F1 in the CatBoost notebook experiment',
-    metrics: [
-      { value: '0.857', label: 'Test ROC-AUC', detail: 'CatBoost notebook holdout' },
-      { value: '0.438', label: 'Test F1', detail: 'Same holdout, default decision threshold' },
-      { value: '95,278', label: 'Held-out rows', detail: 'Notebook split of 381,109 records' },
-    ],
-    flow: [
-      ['Ingest & validate', 'Read CSV or MongoDB input and enforce the schema and feature contract.'],
-      ['Train', 'Split the data, fit preprocessing and apply SMOTEENN on training rows before CatBoost.'],
-      ['Select & compare', 'Choose the threshold for validation F1 and compare candidate and incumbent on common test rows.'],
-      ['Package', 'Version the preprocessing, model and threshold together in an artifact.'],
-      ['Deploy & serve', 'GitHub Actions uses OIDC, ECR, S3 and Systems Manager to deliver a FastAPI container on EC2.'],
-    ],
-    sections: [
-      ['An interest prediction workflow', ['The target is the dataset’s Response field, which represents interest in an insurance offer. A repeatable pipeline validates input features, separates model selection from final scoring, and serves predictions in a typed API and browser form.']],
-      ['What gets promoted', ['The exploratory notebook’s CatBoost holdout has 95,278 rows. At its default classification threshold, it achieved 0.857 ROC-AUC, 0.438 F1, 28.9% precision and 90.8% recall. The high recall came with 26,128 false positives, a meaningful cost for an outbound team.', 'The deployed pipeline has its own 60/20/20 split and chooses the threshold by validation F1. Promotion requires validation ROC-AUC of at least 0.60 and a test F1 gain of at least 0.02 over the approved model. Each pipeline run writes separate evaluation metrics to a JSON artifact.']],
-      ['From artifact to API', ['The serving artifact bundles preprocessing, CatBoost and the selected threshold. Separate liveness and readiness endpoints distinguish an available process from a loaded model. The deployment workflow uses short-lived AWS credentials and commit-tagged images.', 'The published demonstration uses HTTP. The repository roadmap calls for TLS, access controls, drift monitoring and rollback automation before broader production use.']],
-    ],
-    sources: [
-      source(insurance, 'README.md', 'Lifecycle, quality gates and design trade-offs'),
-      source(insurance, 'notebook/experiment.ipynb', 'CatBoost holdout results and confusion matrix'),
-      source(insurance, 'src/components/model_evaluation.py', 'Candidate comparison implementation'),
-      source(insurance, '.github/workflows/deploy-aws.yml', 'AWS delivery workflow'),
-    ],
-  },
-  {
-    slug: 'vendor-performance', title: 'Vendor Performance & Inventory Analytics', repo: vendor, categories: ['analytics', 'ml'],
-    stack: ['SQLite', 'Python', 'pandas', 'SciPy', 'Power BI'], accent: 'sand',
-    summary: 'Analyze retail purchasing, sales and inventory records to surface supplier concentration, margin and stock exposure.',
-    result: 'The top 10 vendors account for 65.33% of procurement spend',
-    metrics: [
-      { value: '~15.6M', label: 'Source records analyzed', detail: 'Six input tables' },
-      { value: '65.33%', label: 'Top-10 vendor concentration', detail: 'Share of procurement spend' },
-      { value: '$79.70M', label: 'Ending inventory at retail', detail: 'Snapshot-based valuation' },
-    ],
-    media: [
-      { file: 'vendors-pareto.png', label: 'Vendor procurement concentration · portfolio redraw', alt: 'Top ten vendors account for 65.33 percent of procurement spend, with 34.67 percent across remaining vendors.' },
-      { file: 'vendors-cost.png', label: 'Purchase volume and unit cost · portfolio redraw', alt: 'Mean and median unit purchase cost for small, medium and large purchase orders.' },
-    ],
-    flow: [
-      ['Ingest', 'Load six retail CSVs into SQLite in chunks.'],
-      ['Aggregate', 'Build a vendor–brand summary from purchasing, sales, pricing and freight data.'],
-      ['Analyze', 'Study procurement Pareto, profitability, inventory and confidence intervals in Python.'],
-      ['Report', 'Build DAX measures and visual summaries in Power BI for sourcing and inventory decisions.'],
-    ],
-    sections: [
-      ['Supplier exposure and stock decisions', ['A supplier accounting for a large share of spend merits a continuity plan. Procurement also needs to distinguish brands with low sell-through and high capital exposure from brands that could justify a focused promotion.', 'The dataset reports $452.06M in sales and $321.90M in procurement spend. The top-10 vendor share is 65.33%, supporting a targeted review of sourcing dependencies.']],
-      ['How profit and inventory are estimated', ['Estimated gross profit is $138.47M and weighted gross margin is 30.66% on the reported cost-matched sales. Estimated cost of goods sold uses weighted purchase cost at the vendor–brand level, so these are analytical estimates.', 'The $79.70M ending inventory figure applies retail prices to the ending stock snapshot. It describes retail-value exposure and cannot substitute for acquisition cost or realizable value.']],
-      ['Statistical checks and follow-up', ['The notebooks compare vendor-tier margins with confidence intervals and hypothesis testing. The order-tier analysis identifies a relationship between purchase volume and unit cost. Product mix or vendor composition could contribute to that pattern.', 'Prioritize supplier contingency planning, inventory review for high-value slow movers, and small promotion tests on high-margin brands. The repository findings inform these decisions, with impact to be measured after implementation.']],
-    ],
-    sources: [
-      source(vendor, 'README.md', 'KPI definitions, assumptions and decision summary'),
-      source(vendor, 'data/DATA_CARD.md', 'Input datasets and coverage'),
-      source(vendor, 'notebooks/02_vendor_performance_and_business_analytics.ipynb', 'Statistical analysis notebook'),
-      source(vendor, 'dashboard/vendor_performance.pbix', 'Power BI report file'),
-    ],
-  },
 ]
+
+export const caseStudies = [...flagship, ...additionalCaseStudies]
 
 export type SupportingProject = {
   title: string; repo: string; categories: Category[]; stack: string[]; summary: string; result: string
 }
 
 export const supporting: SupportingProject[] = [
-  { title: 'Sentiment Analysis on Azure', repo: 'sentiment-analysis', categories: ['ml', 'engineering'], stack: ['DVC', 'MLflow', 'FastAPI', 'Azure'], summary: 'A versioned TF-IDF classification pipeline with experiment tracking, model quality gates, Docker and Azure App Service delivery.', result: '0.902 ROC-AUC and 82.1% accuracy on the documented holdout' },
-  { title: 'Uber Ride Data Analysis', repo: 'uber-ride-data-analysis', categories: ['analytics'], stack: ['SQL', 'Power BI'], summary: 'A ride-hailing analysis of demand by hour, cancellations, revenue contribution and service performance.', result: 'Found rush-hour demand peaks and more rider than driver cancellations in the data' },
-  { title: 'HOMO–LUMO Gap Prediction', repo: 'HOMO---LUMO-Gap-Prediction', categories: ['ml'], stack: ['Graph neural networks', 'Δ-learning'], summary: 'Connected my chemical science studies with graph neural networks by learning a correction to lower-cost molecular simulations.', result: '0.0127 eV MAE on 1,000 held-out molecular graphs in the notebook' },
+  { title: 'Credit Card Fraud Detection', repo: 'Credit-Card-Fraud-Detection', categories: ['analytics', 'ml'], stack: ['SQLite', 'Python', 'scikit-learn'], summary: 'Compare decision thresholds to understand the trade-off between false alerts and missed fraud.', result: 'On 23,249 held-out transactions, false alerts fell from 543 to 17 and missed frauds rose from 3 to 10' },
   { title: 'Customer Shopping Behavior', repo: 'customer-shopping-behavior-analysis', categories: ['analytics'], stack: ['Python', 'MySQL', 'Power BI'], summary: 'Use transaction data to study revenue by segment, customer loyalty and repeat purchasing.', result: 'Segmented 3,900 transactions and built a Power BI report on loyalty and product performance' },
-  { title: 'Bank Marketing Classification', repo: 'bank_marketing_classification', categories: ['ml', 'analytics'], stack: ['Python', 'Kaggle'], summary: 'A Kaggle Playground solution for the binary problem of predicting term deposit subscription.', result: '0.9658 ROC-AUC on the notebook’s train/test split' },
-  { title: 'ML Models from Scratch', repo: 'ml-models-from-scratch', categories: ['ml'], stack: ['Python', 'NumPy'], summary: 'Reference implementations for linear and logistic regression, regularized regression and softmax classification.', result: 'Implemented regression, classification, and regularization without estimator APIs' },
-  { title: 'Cyber Threat Classification', repo: 'Cyber-Threat-Classification', categories: ['ai', 'ml'], stack: ['Transformers', 'DistilBERT'], summary: 'A small defensive text-classification experiment comparing transformer models for threat-severity labels.', result: 'Compared four transformer models on threat-severity classification' },
+  { title: 'Sentiment Analysis on Azure', repo: 'sentiment-analysis', categories: ['ml', 'engineering'], stack: ['DVC', 'MLflow', 'FastAPI', 'Azure'], summary: 'A versioned TF-IDF classification pipeline with experiment tracking, model quality gates, Docker and Azure App Service delivery.', result: '0.902 ROC-AUC and 82.1% accuracy on the documented holdout' },
 ]
 

@@ -34,8 +34,8 @@ export default function CaseStudy({ project }: { project: Project }) {
         {slug === 'vehicle-insurance-interest' && <Action href="http://65.2.194.9/" external>Open HTTP demo</Action>}
       </div>
     </div>
-    {metrics && <Metrics items={metrics} />}
     {slug === 'ai-data-analyst' && <><div className="standalone-figure"><Figure media={media![0]!} /></div><AnalystReplay /></>}
+    {metrics && <Metrics items={metrics} />}
     {slug === 'b2b-growth-funnel' && <GrowthEvidence media={media!} />}
     {slug === 'privacyguard' && <PrivacyEvidence media={media!} />}
     {slug === 'videorag' && <VideoEvidence media={media![0]!} />}

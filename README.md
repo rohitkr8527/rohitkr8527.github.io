@@ -1,6 +1,6 @@
 ﻿# Rohit Kumar · Data & AI Portfolio
 
-A static React and TypeScript portfolio for applied AI, machine learning, business analytics and MLOps. It includes six flagship case studies, a shareable project explorer and an evidence-backed investigation replay. The homepage adapts [Shah’s Personal Portfolio Template](https://www.figma.com/community/file/1116316830579955404/personal-portfolio-template) with Rohit’s portrait, verified credentials, case studies, and direct contact links.
+A static React and TypeScript portfolio for data analytics and business intelligence. It includes four flagship case studies, supporting analytics and applied AI work, a shareable project explorer and an evidence-backed investigation replay. The homepage adapts [Shah’s Personal Portfolio Template](https://www.figma.com/community/file/1116316830579955404/personal-portfolio-template) with Rohit’s portrait, verified credentials, case studies, and direct contact links.
 
 ## Local development
 
@@ -21,7 +21,7 @@ npm run preview
 
 - Edit `src/projects.ts` for project copy, metadata, technology tags and source links. Chart datasets and the replay live in `src/evidence.tsx`.
 - Update `src/profile.ts` for profile links, education, experience and capabilities. The web resume at `/resume/` is printable and links to the one-page PDF at `public/Rohit-Kumar-Resume.pdf`. Update the PDF when the public resume changes.
-- Put project assets in `public/projects/` and provide descriptive alt text. A new flagship needs a 1200 × 630 PNG matching its slug in `public/social/`.
+- Put project assets in `public/projects/` and provide descriptive alt text. A new case study needs a 1200 × 630 PNG matching its slug in `public/social/`.
 - Update the [content verification report](CONTENT-VERIFICATION.md) when changing material claims or metrics.
 - Share a focused view with `/work/?category=ai`, `?category=ml`, `?category=analytics`, or `?category=engineering`.
 

@@ -1,6 +1,7 @@
 ﻿export const profile = {
   name: 'Rohit Kumar',
-  targetRole: 'Applied AI / ML Engineer',
+  targetRole: 'Data Analyst · Business Analytics · BI',
+  summary: 'I use SQL, Python and Power BI to investigate where leads drop out, where procurement spend concentrates, and which customers are likely to respond to an offer.',
   location: 'Faridabad, India',
   relocation: 'Open to relocation anywhere',
   portrait: '/rohit-kumar.jpg',
@@ -34,9 +35,8 @@ export const experience = {
 }
 
 export const capabilities = [
-  { title: 'AI & Generative AI', description: 'Build and evaluate systems for grounded question answering, agent orchestration and privacy-aware language models.', tools: 'RAG · QLoRA · Qdrant · LLM evaluation', href: '/work/ai-data-analyst/' },
-  { title: 'Engineering & MLOps', description: 'Serve models through typed APIs and package versioned artifacts for cloud delivery.', tools: 'FastAPI · Docker · GitHub Actions · AWS · Azure', href: 'https://github.com/rohitkr8527/sentiment-analysis' },
-  { title: 'Machine Learning & Data Science', description: 'Design reproducible experiments, handle class imbalance and select thresholds against held-out evidence.', tools: 'CatBoost · scikit-learn · pandas', href: '/work/vehicle-insurance-interest/' },
   { title: 'Data & Business Analytics', description: 'Model customer and vendor data, define KPIs, and translate funnel, cohort and inventory analysis into decisions.', tools: 'SQL · Python · Power BI · SciPy', href: '/work/b2b-growth-funnel/' },
+  { title: 'Business Intelligence', description: 'Define KPIs and build reporting views for stage conversion, acquisition cost and cohort performance.', tools: 'Power BI · DAX · MySQL', href: '/work/b2b-growth-funnel/' },
+  { title: 'Predictive Analytics', description: 'Evaluate classifiers on imbalanced data and quantify the trade-offs behind a decision threshold.', tools: 'CatBoost · scikit-learn · pandas', href: '/work/vehicle-insurance-interest/' },
+  { title: 'Analytics Automation', description: 'Build tools that turn business questions into query results, documented analysis and evidence-backed answers.', tools: 'MySQL · Python · FastAPI · LLM evaluation', href: '/work/ai-data-analyst/' },
 ]
-

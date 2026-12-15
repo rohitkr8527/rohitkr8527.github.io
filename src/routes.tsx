@@ -1,12 +1,13 @@
 ﻿import type { ComponentType } from 'react'
 import { About, ContactPage, ExperiencePage, Explorer, Home, PageHeading, Resume } from './pages'
-import { flagship, type Project } from './projects'
+import { caseStudies, type Project } from './projects'
+import { profile } from './profile'
 import { Action, Footer, Header } from './ui'
 
 const site = 'https://rohitkr8527.github.io'
 const top = {
-  '/': { page: Home, title: 'Rohit Kumar · Applied AI / ML Engineer', description: 'Rohit Kumar builds and benchmarks applied AI and machine learning systems. Based in Faridabad, India, and open to relocation anywhere.' },
-  '/work/': { page: Explorer, title: 'Project Explorer · Rohit Kumar', description: 'Explore applied AI, machine learning, business analytics and MLOps projects by Rohit Kumar.' },
+  '/': { page: Home, title: 'Rohit Kumar · Data Analyst & Business Intelligence', description: profile.summary },
+  '/work/': { page: Explorer, title: 'Project Explorer · Rohit Kumar', description: 'Explore Rohit Kumar’s work in growth analytics, procurement, business intelligence, predictive modeling and applied AI.' },
   '/experience/': { page: ExperiencePage, title: 'Professional Experience · Rohit Kumar', description: 'Rohit Kumar’s AI engineering internship at Maksasoft, building a streaming voice assistant for 12 languages with FastAPI, Maya 2 Native and Modal.' },
   '/about/': { page: About, title: 'About · Rohit Kumar', description: 'Rohit Kumar’s background, IIT Guwahati education, Kaggle credentials and technical capabilities.' },
   '/resume/': { page: Resume, title: 'Resume · Rohit Kumar', description: 'Rohit Kumar’s experience, applied AI and analytics projects, technical capabilities and education.' },
@@ -21,10 +22,10 @@ export function normalizePath(path: string) {
 }
 
 export function caseProject(path: string) {
-  return flagship.find((project) => '/work/' + project.slug + '/' === path)
+  return caseStudies.find((project) => '/work/' + project.slug + '/' === path)
 }
 
-export const routes = [...Object.keys(top), ...flagship.map((item) => '/work/' + item.slug + '/')]
+export const routes = [...Object.keys(top), ...caseStudies.map((item) => '/work/' + item.slug + '/')]
 export const notFoundPath = '/404.html/'
 
 export function pageMeta(path: string) {
